@@ -1,0 +1,65 @@
+---
+description: Enforce WAI-ARIA standards, WCAG 2.1 AA compliance, focus trapping, and focus restoration rules.
+globs: "src/**/*.tsx"
+---
+# UI Accessibility Standards (WCAG 2.1 AA)
+
+## Why this rule exists
+Enforces accessible coding patterns. This ensures that assistive screen readers, keyboard-only navigators, and users needing visual aids can interact with the page without getting stuck or disoriented.
+
+## Guidelines
+1. **Focus Restoration**: When opening modal overlays, capture `document.activeElement` inside a ref. Restores focus to that trigger element when the modal closes.
+2. **Keyboard Focus Trap**: Fullscreen interactive portals must capture Tab keys, cycling focus exclusively inside the modal button array.
+3. **Screen Reader Landmarks**: Use descriptive landmark fields (`aria-label`, `aria-labelledby`, `role="dialog"`, `aria-modal="true"`) to define overlay layers.
+4. **Accessible Icon Buttons**: Buttons containing only SVG graphics or icons must include clear `aria-label` tags.
+
+## Code Examples
+
+### ❌ Non-Compliant (Icon button without aria-label, missing focus restoration)
+```typescript
+export default function Lightbox({ isOpen, onClose }) {
+  if (!isOpen) return null;
+  return (
+    <div className="fixed inset-0 bg-black">
+      <button onClick={onClose}><XIcon /></button>
+    </div>
+  );
+}
+```
+
+### ✅ Compliant (Focus restoration ref, focus trap, and ARIA landmarks)
+```typescript
+export default function Lightbox({ isOpen, onClose }: LightboxProps) {
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      triggerRef.current = document.activeElement as HTMLElement;
+      setTimeout(() => closeBtnRef.current?.focus(), 50);
+      return () => triggerRef.current?.focus(); // Focus restoration
+    }
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image lightbox"
+      className="fixed inset-0 bg-neutral-950"
+    >
+      <button
+        ref={closeBtnRef}
+        type="button"
+        onClick={onClose}
+        aria-label="Close lightbox"
+        className="..."
+      >
+        <XIcon />
+      </button>
+    </div>
+  );
+}
+```

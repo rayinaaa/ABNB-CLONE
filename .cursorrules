@@ -1,0 +1,24 @@
+# Airbnb listing page clone cursor rules
+
+# Tech Stack Rules
+- React 19: Use modern hook syntax. Prefer functional components. Avoid deprecated lifecycle features.
+- TailwindCSS v4: Use the Tailwind v4 styling system. Utility classes should follow standard Airbnb design language.
+- TypeScript: Maintain strict typing. Avoid using `any` unless absolutely necessary.
+- Framer Motion: Use for micro-interactions, modal fade-ins, and sticky state transitions. Keep animations smooth, subtle, and quick (150ms-300ms).
+
+# Folder Conventions
+- UI Primitives: Put in `src/components/ui/` (e.g., custom buttons, inputs, icons).
+- Shared/Common: Put in `src/components/common/` (e.g., header, footer, generic layouts).
+- Page Features: Put in `src/components/listing/` (e.g., gallery, booking card, reviews).
+- Custom Hooks: Put in `src/hooks/`.
+- Styling: Put in `src/styles/` (e.g., `main.css`, `tokens.css`).
+- Static Data: Put in `src/data/` (mock listing details, host profile, reviews).
+
+# Path Aliases
+- Always use absolute imports with the `@/` prefix (maps to `src/`).
+- Example: `import Button from '@/components/ui/Button'`
+
+# Coding Style
+- Follow Prettier rules (semi: false, singleQuote: true, trailingComma: all).
+- Avoid inline styles.
+- Organize Tailwind classes systematically (layout -> sizing -> spacing -> typography -> background -> borders -> interactive states).

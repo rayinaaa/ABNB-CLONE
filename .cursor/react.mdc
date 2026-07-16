@@ -1,0 +1,37 @@
+---
+description: Enforce React 19 best practices, functional component models, and hook rules.
+globs: "src/**/*.tsx, src/**/*.ts"
+---
+# React 19 Coding Standards Rule
+
+## Why this rule exists
+React 19 introduces concurrent rendering enhancements, compiler-level optimizations, and deprecates synchronous updates inside effects. This rule enforces clean data flows, prohibits redundant states, prevents cascading re-render effect warnings, and secures hooks dependencies.
+
+## Guidelines
+1. **Derived State over Effects**: Prohibit synchronous `useState` + `useEffect` updates for derived values. Calculate values directly during rendering to avoid double render cycles.
+2. **Hook Dependencies**: Always list all referenced parameters inside dependency arrays of `useEffect`, `useMemo`, and `useCallback`.
+3. **No Empty Interfaces**: Omit props interface definitions if components do not accept parameters to avoid TypeScript linter warnings.
+4. **Refs & DOM Access**: Use React refs to interact with the DOM (such as handling focus or trapping focus tab cycles) rather than query selectors.
+
+## Code Examples
+
+### ❌ Non-Compliant (Cascading useEffect update)
+```typescript
+const [checkIn, setCheckIn] = useState('2026-07-14');
+const [checkOut, setCheckOut] = useState('2026-07-19');
+const [nights, setNights] = useState(5);
+
+useEffect(() => {
+  const calculated = calculateNights(checkIn, checkOut);
+  setNights(calculated); // Triggering extra synchronous render cycle!
+}, [checkIn, checkOut]);
+```
+
+### ✅ Compliant (Synchronous Derived Render)
+```typescript
+const [checkIn, setCheckIn] = useState('2026-07-14');
+const [checkOut, setCheckOut] = useState('2026-07-19');
+
+// Derived synchronously during render
+const nights = calculateNights(checkIn, checkOut) || 1;
+```

@@ -1,0 +1,39 @@
+---
+description: Enforce strict TypeScript compilation standards, absolute imports path resolution, and type safety rules.
+globs: "src/**/*.ts, src/**/*.tsx, tsconfig*.json"
+---
+# TypeScript Compile & Typing Standards
+
+## Why this rule exists
+Enforces type-safety boundaries, eliminates typescript compilation warnings, and preserves absolute import pathways (`@/*` alias references) matching Vite bundler rules.
+
+## Guidelines
+1. **No Implicit 'any'**: Prohibit the use of `any`. Explicitly declare type signatures, structures, or interfaces for all props, states, and data payloads.
+2. **Absolute Import Resolvers**: Always reference local assets, hooks, components, or services using `@/` aliases rather than relative levels (e.g. use `@/components/...` instead of `../../components/...`).
+3. **TypeScript v6 Compatibility**: Ensure compiler configurations do not contain deprecated baseUrl variables (`"baseUrl": "."` causes warning metrics in TS 6+).
+4. **Prop Types Definition**: Every component receiving attributes must declare a corresponding typescript interface detailing parameter typings.
+
+## Code Examples
+
+### ❌ Non-Compliant (Relative imports & typed as any)
+```typescript
+import { mockListing } from '../../data/mockListing';
+
+export default function ListingHeader({ title, rating }: any) {
+  return <h1>{title}</h1>;
+}
+```
+
+### ✅ Compliant (Absolute aliases & strictly typed props interface)
+```typescript
+import { mockListing } from '@/data/mockListing';
+
+interface ListingHeaderProps {
+  title: string;
+  rating: number;
+}
+
+export default function ListingHeader({ title, rating }: ListingHeaderProps) {
+  return <h1>{title}</h1>;
+}
+```

@@ -1,0 +1,30 @@
+---
+description: Enforce TailwindCSS v4 theme tokens integration, custom classes guidelines, and hover style consistency.
+globs: "src/**/*.tsx, src/**/*.css"
+---
+# TailwindCSS v4 Design System Standards
+
+## Why this rule exists
+Enforces uniform brand consistency by prohibiting ad-hoc inline styles. Enforces the use of predefined Tailwind design tokens declared under `@theme` inside CSS stylesheets, ensuring layouts adapt appropriately.
+
+## Guidelines
+1. **Design Tokens Integration**: Reference custom tokens (such as `var(--color-brand)`, `shadow-airbnb-card`, `rounded-airbnb-lg`) rather than defining inline colors or margins.
+2. **Keyboard Focus Outlines**: Every interactive button or input element must include distinct hover and focus states (using classes like `hover:bg-neutral-50`, `focus-visible:outline`, `focus-visible:outline-2`, `focus-visible:outline-neutral-900`).
+3. **Responsive Grid Units**: Enforce standard responsive grid patterns (`grid grid-cols-1 md:grid-cols-2`) and container paddings rather than declaring fixed pixel coordinates.
+4. **Transition Durations**: Use Tailwind transition helpers (`transition-all duration-150 ease-out`) to animate hover state changes smoothly.
+
+## Code Examples
+
+### ❌ Non-Compliant (Inline hardcoded colors & missing focus highlights)
+```html
+<button className="bg-[#FF385C] text-white p-3 rounded-[12px] shadow-md hover:opacity-90">
+  Reserve Room
+</button>
+```
+
+### ✅ Compliant (Predefined theme variables & focus indicators)
+```html
+<button className="btn-primary-airbnb font-semibold py-3 px-6 text-sm shadow-md cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-900 focus-visible:outline-offset-2">
+  Reserve Room
+</button>
+```

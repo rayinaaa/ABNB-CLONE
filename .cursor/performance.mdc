@@ -1,0 +1,57 @@
+---
+description: Enforce performance standards, lazy loading, component memoization, and Lighthouse optimization rules.
+globs: "src/**/*.tsx, src/**/*.ts"
+---
+# Performance Optimization Standards
+
+## Why this rule exists
+Ensures the application loads instantly, minimizes JS chunk weights, avoids redundant redraw CPU cycles, and secures optimal Lighthouse interactive scores.
+
+## Guidelines
+1. **Dynamic Code Splitting**: Lazy-load heavy overlay panels or secondary modules (using `React.lazy` and `Suspense`) that are not visible during initial viewport paint.
+2. **Component Memoization (`React.memo`)**: Wrap static visual components (such as listing descriptions, amenities lists, maps) in `React.memo` to isolate them from parent state adjustments (date changes, selector updates).
+3. **Reference caching (`useCallback`)**: Memoize trigger functions passed as properties to downstream children using `useCallback` hooks.
+4. **Optimized Image Loading**: Assign `loading="eager"` and high priority values to LCP image assets, and apply `loading="lazy"` to secondary layout images.
+
+## Code Examples
+
+### ❌ Non-Compliant (Unnecessary re-render cascades & direct imports)
+```typescript
+import PhotoTour from '@/components/listing/PhotoTour';
+import Lightbox from '@/components/listing/Lightbox';
+
+export default function ListingPage() {
+  const handlePhotoClick = (idx: number) => {
+    // Reference changes on every render, triggering child updates!
+    openLightbox(idx);
+  };
+  
+  return (
+    <div>
+      <DetailsPanel />
+      <PhotoTour />
+    </div>
+  );
+}
+```
+
+### ✅ Compliant (Lazy loading, Suspense boundaries, and callback caching)
+```typescript
+const PhotoTour = lazy(() => import('@/components/listing/PhotoTour'));
+const Lightbox = lazy(() => import('@/components/listing/Lightbox'));
+
+export default function ListingPage() {
+  const handlePhotoClick = useCallback((idx: number) => {
+    openLightbox(idx);
+  }, []);
+
+  return (
+    <div>
+      <DetailsPanel />
+      <Suspense fallback={null}>
+        <PhotoTour onPhotoClick={handlePhotoClick} />
+      </Suspense>
+    </div>
+  );
+}
+```

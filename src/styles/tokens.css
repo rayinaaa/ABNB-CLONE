@@ -1,0 +1,130 @@
+/* Airbnb Listing Clone - Enterprise Design Tokens (TailwindCSS v4 Theme) */
+
+@theme {
+  /* ==========================================
+     1. COLORS
+     ========================================== */
+  
+  /* Brand colors */
+  --color-brand: #FF385C;
+  --color-brand-hover: #E61E4D;
+  --color-brand-dark: #BD1E59;
+  --color-brand-light: #FFEEF2;
+
+  /* Neutral scale (Optimized for Airbnb's high-contrast accessibility layout) */
+  --color-neutral-900: #222222; /* Primary text, dark outlines */
+  --color-neutral-800: #484848; /* Alternate dark text */
+  --color-neutral-700: #717171; /* Secondary labels, metadata, sub-info */
+  --color-neutral-500: #B0B0B0; /* Muted controls, placeholders, ratings stars */
+  --color-neutral-200: #DDDDDD; /* Core boundaries, borders, boxes */
+  --color-neutral-100: #EBEBEB; /* Inner thin separators, divider lines */
+  --color-neutral-50: #F7F7F7;  /* Section backgrounds, hover fills */
+  --color-neutral-white: #FFFFFF;
+
+  /* Semantic colors */
+  --color-success: #008A05;      /* Green ratings, validation states */
+  --color-error: #C13515;        /* Red error states, validation warning labels */
+  --color-warning: #FFB100;      /* Amber flags */
+  --color-info: #1F83FF;         /* Link blue references */
+
+  /* ==========================================
+     2. TYPOGRAPHY SCALE (React Typography tokens)
+     ========================================== */
+  
+  /* Font Families */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Font Sizes with corresponding Line Heights */
+  --text-title-h1: 1.625rem; /* 26px */
+  --text-title-h1--line-height: 1.875rem; /* 30px */
+
+  --text-title-h2: 1.375rem; /* 22px */
+  --text-title-h2--line-height: 1.625rem; /* 26px */
+
+  --text-title-h3: 1rem; /* 16px */
+  --text-title-h3--line-height: 1.25rem; /* 20px */
+
+  --text-body-md: 1rem; /* 16px */
+  --text-body-md--line-height: 1.5rem; /* 24px */
+
+  --text-detail-sm: 0.875rem; /* 14px */
+  --text-detail-sm--line-height: 1.125rem; /* 18px */
+
+  --text-caption-xs: 0.75rem; /* 12px */
+  --text-caption-xs--line-height: 1rem; /* 16px */
+
+  /* Font Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ==========================================
+     3. SPACING & GRID SCALE
+     ========================================== */
+  
+  /* Container side padding offsets */
+  --spacing-container-padding-desktop: 24px;
+  --spacing-container-padding-large: 80px;
+
+  /* Layout Spacings */
+  --spacing-section-y: 48px;          /* Vertical divider space */
+  --spacing-column-gap: 80px;         /* Desktop main 2-column horizontal gap */
+  --spacing-column-gap-sm: 48px;      /* Smaller desktop horizontal gap */
+  
+  /* Grid gaps */
+  --spacing-gallery-gap: 8px;         /* 5-photo grid spacing */
+  --spacing-review-grid-gap: 40px;    /* Review list cells layout spacing */
+  --spacing-amenity-grid-gap: 16px;   /* Amenities item spacing */
+
+  /* ==========================================
+     4. BORDER RADIUS
+     ========================================== */
+  
+  --radius-airbnb-card: 12px;         /* Outer grid cards and galleries */
+  --radius-airbnb-input: 8px;         /* Input grids and date-picker borders */
+  --radius-airbnb-button: 8px;        /* Call-to-action buttons */
+  --radius-airbnb-avatar: 50%;        /* User avatars */
+  --radius-airbnb-pill: 9999px;       /* Capsule search fields, scroll elements */
+
+  /* ==========================================
+     5. ELEVATION (SHADOWS)
+     ========================================== */
+  
+  --shadow-airbnb-card: 0 6px 16px rgba(0, 0, 0, 0.08); /* Booking card, user dropdowns */
+  --shadow-airbnb-search: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 12px rgba(0, 0, 0, 0.03); /* Header search bar */
+  --shadow-airbnb-hover: 0 2px 4px rgba(0, 0, 0, 0.18); /* Secondary hover states */
+  --shadow-airbnb-modal: 0 8px 28px rgba(0, 0, 0, 0.12); /* Full screens, dialog popups */
+
+  /* ==========================================
+     6. ICON SIZING SCALE
+     ========================================== */
+  
+  --size-icon-xs: 12px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-icon-xl: 32px;
+
+  /* ==========================================
+     7. CONTAINER WIDTHS
+     ========================================== */
+  
+  --width-container-desktop: 1120px;
+  --width-container-large: 1280px;
+  --width-booking-card: 375px;
+
+  /* ==========================================
+     8. TRANSITION EASING & DURATIONS
+     ========================================== */
+  
+  /* Easing curves */
+  --ease-airbnb-decelerate: cubic-bezier(0.2, 0, 0, 1.0); /* Entry transitions, modal fades */
+  --ease-airbnb-standard: cubic-bezier(0.4, 0, 0.2, 1);   /* General hover interactions */
+  --ease-airbnb-accelerate: cubic-bezier(0.4, 0, 1, 1);   /* Exits, close transitions */
+
+  /* Timings */
+  --duration-airbnb-fast: 150ms;
+  --duration-airbnb-normal: 200ms;
+  --duration-airbnb-slow: 300ms;
+}

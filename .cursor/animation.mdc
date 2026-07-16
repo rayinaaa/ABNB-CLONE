@@ -1,0 +1,42 @@
+---
+description: Enforce Framer Motion animation standards, motion timing rules, and easing guidelines.
+globs: "src/**/*.tsx"
+---
+# Motion Timing & Animation Standards
+
+## Why this rule exists
+Ensures layout transitions remain smooth, consistent, and clean. Standardizes timings and easing functions, prevents animations from causing layout shifting, and manages portal mounting exit states safely.
+
+## Guidelines
+1. **Timing Consistency**: Use standard transition durations: `150ms` (ease-out) for simple popovers/dropdowns, `200ms` (ease-out) for carousels/crossfades, and `350ms` (cubic-bezier) for fullscreen slide-up sheets.
+2. **Safe Exit Transitions**: Wrap dynamic rendering nodes in `<AnimatePresence>` to execute exit transitions before nodes unmount from the DOM.
+3. **Prevent Layout Shifting**: Set `overflow: hidden` and offset body scroll paddings when modals are active. Use `mode="popLayout"` on slide updates to prevent layout jumps.
+4. **Easing Presets**: Implement standard transition curves (such as `easeOut`, `easeInOut`, or custom `[0.2, 0, 0, 1]` arrays) rather than raw defaults.
+
+## Code Examples
+
+### ❌ Non-Compliant (No exit animation support, hardcoded snappiness)
+```typescript
+{isOpen && (
+  <div className="fixed inset-0 transition-opacity duration-500">
+    <ModalContent />
+  </div>
+)}
+```
+
+### ✅ Compliant (AnimatePresence exit tracking & smooth easing physics)
+```typescript
+<AnimatePresence>
+  {isOpen && (
+    <motion.div
+      initial={{ opacity: 0, y: 60 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 60 }}
+      transition={{ duration: 0.35, ease: [0.2, 0, 0, 1] }}
+      className="fixed inset-0 z-50 bg-white"
+    >
+      <ModalContent />
+    </motion.div>
+  )}
+</AnimatePresence>
+```

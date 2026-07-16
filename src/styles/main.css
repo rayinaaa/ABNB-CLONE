@@ -1,0 +1,272 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* ==========================================================================
+   1. BASE STYLES & RESET DEFAULTS
+   ========================================================================== */
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-neutral-900);
+  background-color: var(--color-neutral-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+/* Accessible focus ring indicators for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--color-neutral-900);
+  outline-offset: 2px;
+}
+
+/* Dynamic scrollbar styles for clean visual appearance */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-neutral-50);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-500);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neutral-700);
+}
+
+/* ==========================================================================
+   2. REUSABLE TAILWIND UTILITY CLASSES
+   ========================================================================== */
+
+/* Main Layout Centered Container */
+.container-airbnb {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-container-padding-desktop);
+  padding-right: var(--spacing-container-padding-desktop);
+  max-width: var(--width-container-desktop);
+}
+
+@media (min-width: 1440px) {
+  .container-airbnb {
+    max-width: var(--width-container-large);
+  }
+}
+
+@media (min-width: 1880px) {
+  .container-airbnb {
+    padding-left: var(--spacing-container-padding-large);
+    padding-right: var(--spacing-container-padding-large);
+  }
+}
+
+/* Section Separator Divider line */
+.divider-airbnb {
+  border: 0;
+  height: 1px;
+  background-color: var(--color-neutral-100);
+  margin-top: var(--spacing-section-y);
+  margin-bottom: var(--spacing-section-y);
+}
+
+/* Primary Brand Action Button (Airbnb Red Linear/Radial Shift) */
+.btn-primary-airbnb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-brand-dark) 100%);
+  color: var(--color-neutral-white);
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  padding: 12px 24px;
+  height: 48px;
+  border: none;
+  border-radius: var(--radius-airbnb-button);
+  cursor: pointer;
+  transition: opacity var(--duration-airbnb-fast) var(--ease-airbnb-standard),
+              transform var(--duration-airbnb-fast) var(--ease-airbnb-standard);
+  user-select: none;
+}
+
+.btn-primary-airbnb:hover {
+  opacity: 0.95;
+}
+
+.btn-primary-airbnb:active {
+  transform: scale(0.96);
+}
+
+.btn-primary-airbnb:disabled {
+  background: var(--color-neutral-500);
+  color: var(--color-neutral-200);
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.5;
+}
+
+/* Secondary Action Button (Neutral outline layout style) */
+.btn-secondary-airbnb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-neutral-white);
+  color: var(--color-neutral-900);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+  padding: 8px 16px;
+  border: 1px solid var(--color-neutral-900);
+  border-radius: var(--radius-airbnb-button);
+  cursor: pointer;
+  transition: background-color var(--duration-airbnb-fast) var(--ease-airbnb-standard),
+              transform var(--duration-airbnb-fast) var(--ease-airbnb-standard);
+  user-select: none;
+}
+
+.btn-secondary-airbnb:hover {
+  background-color: var(--color-neutral-50);
+}
+
+.btn-secondary-airbnb:active {
+  transform: scale(0.97);
+}
+
+/* Plain Text Interactive Links */
+.link-interactive {
+  color: var(--color-neutral-900);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color var(--duration-airbnb-fast) var(--ease-airbnb-standard);
+}
+
+.link-interactive:hover {
+  color: #000000;
+}
+
+/* Airbnb Elevations Card Frame */
+.card-airbnb {
+  background-color: var(--color-neutral-white);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-airbnb-card);
+  box-shadow: var(--shadow-airbnb-card);
+  padding: 24px;
+}
+
+/* Date/Guest Selection Container Input Fields */
+.input-interactive-grid {
+  border: 1px solid var(--color-neutral-500);
+  border-radius: var(--radius-airbnb-input);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  transition: border-color var(--duration-airbnb-fast) var(--ease-airbnb-standard),
+              box-shadow var(--duration-airbnb-fast) var(--ease-airbnb-standard);
+}
+
+.input-interactive-grid:focus-within {
+  border-color: var(--color-neutral-900);
+  box-shadow: 0 0 0 1px var(--color-neutral-900);
+}
+
+/* Interactive cell elements in the custom pickers */
+.input-interactive-cell {
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: background-color var(--duration-airbnb-fast) var(--ease-airbnb-standard);
+}
+
+.input-interactive-cell:hover {
+  background-color: var(--color-neutral-50);
+}
+
+/* Explicit internal boundaries split layout:
+   - Check-in (first cell) has right border and bottom border in color-neutral-500 (#B0B0B0)
+   - Checkout (second cell) has bottom border in color-neutral-500 (#B0B0B0)
+   - Guest selector (third cell / span 2) has no internal borders */
+.input-interactive-grid > *:nth-child(1) {
+  border-right: 1px solid var(--color-neutral-500);
+  border-bottom: 1px solid var(--color-neutral-500);
+}
+
+.input-interactive-grid > *:nth-child(2) {
+  border-bottom: 1px solid var(--color-neutral-500);
+}
+
+.input-interactive-cell-full {
+  grid-column: span 2;
+}
+
+/* Styling native date input fields to align seamlessly */
+.input-interactive-cell input[type="date"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+}
+
+/* Make entire cell clickable by expanding the webkit indicator trigger overlay */
+.input-interactive-cell input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Image Hover Dim Overlay Transition */
+.gallery-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #000000; /* Dark backing for the overlay brightness reduction */
+}
+
+.gallery-image-content {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--duration-airbnb-normal) var(--ease-airbnb-standard),
+              transform var(--duration-airbnb-normal) var(--ease-airbnb-standard);
+}
+
+.gallery-image-wrapper:hover .gallery-image-content {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* Sticky Boundary Mechanics for the Booking Card Column */
+.sticky-widget-container {
+  position: sticky;
+  top: 100px; /* Aligns comfortably 20px below the 80px top header */
+  z-index: 10;
+  transition: top var(--duration-airbnb-normal) var(--ease-airbnb-standard);
+}
+
+/* Lightbox Modal Wrapper Context */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-neutral-white);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  animation: var(--animate-fade-in);
+}
